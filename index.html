@@ -1,1 +1,99 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>باشگاه ذوالفقار رزم کاراته ایران</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f5f3ef;color:#171717;line-height:2}
+header{background:#111;color:white;padding:15px;text-align:center;border-bottom:4px solid #c62828}
+header h2{margin:5px}
+nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:12px}
+nav a{color:white;text-decoration:none}
+.hero{background:linear-gradient(130deg,#111,#650d16);color:white;text-align:center;padding:55px 15px}
+.hero h1{font-size:30px}
+.hero p{color:#eee}
+.logo{width:190px;height:190px;object-fit:contain;background:white;border-radius:15px;padding:5px}
+.btn{display:inline-block;background:#c62828;color:white;padding:10px 24px;border-radius:8px;text-decoration:none;margin-top:12px}
+section{padding:40px 18px;max-width:1000px;margin:auto}
+h2{text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:white;padding:20px;border-radius:12px;text-align:center;box-shadow:0 3px 12px #0001}
+.card h3{color:#b51f28}
+form{background:white;padding:20px;border-radius:12px;max-width:600px;margin:auto}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:7px;font-family:inherit}
+button{background:#c62828;color:white;border:0;padding:12px 25px;border-radius:7px;font-size:16px}
+footer{background:#111;color:white;text-align:center;padding:25px}
+@media(max-width:650px){.cards{grid-template-columns:1fr}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>باشگاه ذوالفقار رزم کاراته ایران</h2>
+<nav>
+<a href="#home">خانه</a>
+<a href="#about">درباره ما</a>
+<a href="#classes">کلاس‌ها</a>
+<a href="#register">ثبت‌نام</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<img class="logo" src="IMG_20261202_065540_916.jpg" alt="لوگوی باشگاه">
+<h1>به باشگاه ذوالفقار رزم خوش آمدید</h1>
+<p>قدرت، انضباط، احترام و تلاش برای پیشرفت</p>
+<a class="btn" href="#register">درخواست ثبت‌نام</a>
+</div>
+
+<section id="about">
+<h2>درباره باشگاه</h2>
+<p>باشگاه ذوالفقار رزم کاراته ایران با هدف آموزش هنر رزمی کاراته، تقویت آمادگی جسمانی، نظم فردی و پرورش روحیه احترام و تلاش فعالیت می‌کند.</p>
+</section>
+
+<section id="classes">
+<h2>کلاس‌های آموزشی</h2>
+<div class="cards">
+<div class="card">
+<h3>🥋 کاراته مقدماتی</h3>
+<p>آموزش اصول پایه و تکنیک‌های اولیه</p>
+</div>
+<div class="card">
+<h3>🏅 کاراته پیشرفته</h3>
+<p>ارتقای مهارت و تمرین تکنیک‌ها</p>
+</div>
+<div class="card">
+<h3>🤝 تمرین گروهی</h3>
+<p>تقویت نظم، هماهنگی و همکاری</p>
+</div>
+</div>
+</section>
+
+<section id="register">
+<h2>فرم درخواست ثبت‌نام</h2>
+<form onsubmit="event.preventDefault();alert('این فرم آزمایشی است و هنوز ثبت‌نام را ذخیره نمی‌کند.');">
+<label>نام و نام خانوادگی</label>
+<input type="text" placeholder="نام شما" required>
+<label>شماره تماس</label>
+<input type="tel" placeholder="شماره تماس" required>
+<label>سطح ورزشی</label>
+<select>
+<option>مبتدی</option>
+<option>متوسط</option>
+<option>پیشرفته</option>
+</select>
+<label>توضیحات</label>
+<textarea rows="3" placeholder="توضیحات شما"></textarea>
+<button type="submit">ارسال آزمایشی</button>
+</form>
+</section>
+
+<footer>
+<p>باشگاه ذوالفقار رزم کاراته ایران</p>
+<p>قدرت • انضباط • احترام</p>
+</footer>
+
+</body>
+</html>
