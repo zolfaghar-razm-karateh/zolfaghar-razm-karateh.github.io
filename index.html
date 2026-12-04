@@ -40,6 +40,81 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#a89da0;display:fle
 @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.08)}}@keyframes fall{to{transform:translate(50px,110vh) rotate(450deg)}}@media(max-width:850px){.links{display:none}.hero{min-height:700px}.hero-art{background-position:37% center}.hero-content{width:min(550px,72%);margin:0 auto 0 0;padding-top:100px}.floating{left:3%;right:3%;justify-content:center}.about,.location{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){header{height:65px}.brand{font-size:.95rem}.nav>.pill{font-size:.72rem;padding:8px 11px}.hero{min-height:720px;align-items:end}.hero-art{background-position:34% center}.hero-content{width:100%;margin:0;padding:290px 0 145px;background:linear-gradient(0deg,#090607 5%,#090607ee 55%,transparent)}h1{font-size:2.55rem}.lead{font-size:.92rem}.floating{bottom:15px;gap:7px}.stat{min-width:calc(50% - 5px);padding:8px}.stat b{font-size:1.1rem}.stat span{font-size:.66rem}section{padding:60px 0}.grid,.schedule,.gallery{grid-template-columns:1fr}.gallery-card{min-height:210px}.metrics{grid-template-columns:1fr 1fr}.metric{padding:14px}.metric b{font-size:1.35rem}footer{flex-direction:column;text-align:center}.map,.map iframe{min-height:260px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#zolfaghar-tools {
+  direction: rtl;
+  font-family: inherit;
+  color: inherit;
+  margin: 20px 0;
+  display: grid;
+  gap: 18px;
+}
+.z-tool-card {
+  background: #151923;
+  color: #fff;
+  border: 1px solid #343b4b;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 0 18px rgba(212, 165, 55, .10);
+}
+.z-tool-card h3 {
+  margin: 0 0 16px;
+  color: #e8bd59;
+  font-size: 18px;
+}
+.z-gold-price {
+  font-size: 27px;
+  font-weight: bold;
+  color: #f5ca62;
+  margin: 12px 0;
+}
+.z-muted {
+  color: #aab1bf;
+  font-size: 12px;
+}
+.z-tool-card button {
+  background: linear-gradient(135deg, #c99b35, #f3d47d);
+  color: #171717;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.z-tool-card input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #202633;
+  color: white;
+  border: 1px solid #414b5e;
+  border-radius: 9px;
+  padding: 13px;
+  margin-bottom: 10px;
+  outline: none;
+  font-family: inherit;
+}
+.z-chat-answer {
+  background: #202633;
+  border-radius: 10px;
+  padding: 13px;
+  margin-top: 12px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 20px;
+}
+.z-chat-actions {
+  display: flex;
+  gap: 8px;
+}
+.z-chat-actions input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+#z-ai-send:disabled {
+  opacity: .5;
+  cursor: wait;
+}
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#">KYOKUSHIN <span>بانوان</span><small>سنسی زهرا بهادری • شهریار</small></a><nav class="links"><a href="#about">درباره مربی</a><a href="#classes">برنامه کلاس‌ها</a><a href="#achievements">افتخارات</a><a href="#gallery">گالری</a><a href="#location">موقعیت</a></nav><a class="pill" href="#classes">مشاهده کلاس‌ها</a></div></header>
@@ -54,5 +129,67 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#a89da0;display:fle
 <footer><div class="wrap footer-wrap"><span>KYOKUSHIN بانوان • سنسی زهرا بهادری . </span><span>قدرت • نظم • اعتمادبه‌نفس</span><button class="admin-trigger" id="adminTrigger" aria-label="ورود مدیر" title=""></button></div></footer>
 <div id="adminLayer" hidden><div class="adminbar"><b>پنل مدیریت <span style="color:#ff5962">• آمار بازدید</span></b><button id="exitAdmin">خروج ✕</button></div><div class="adminmain"><div class="adminbox"><div class="login" id="login"><h2>ورود مدیر</h2><p style="color:#b6aeb0">برای مشاهده آمار، وارد شوید.</p><input id="user" placeholder="نام کاربری"><input id="pass" type="password" placeholder="رمز عبور"><button class="btn" id="loginBtn">ورود</button><p id="loginError" style="color:#ff727a"></p></div><div class="dashboard" id="dashboard"><h2>آمار بازدیدکنندگان</h2><p style="color:#b6aeb0">نمای کلی آمار سایت</p><div class="metrics"><div class="metric"><small>بازدید کل</small><b id="total">—</b></div><div class="metric"><small>بازدید امروز</small><b id="today">—</b></div><div class="metric"><small>بازدید این ماه</small><b id="month">—</b></div><div class="metric"><small>بازدیدکنندگان یکتا</small><b id="unique">—</b></div></div><div class="notice">برای نمایش آمار واقعی و مشترک بین همه کاربران، باید سایت به حساب Umami متصل شود و شناسه سایت و مسیر امن API در تنظیمات میزبانی قرار بگیرد. تا قبل از اتصال، عدد واقعی نمایش داده نمی‌شود؛ آمار ساختگی نشان نمی‌دهیم.<br><a href="https://umami.is/" target="_blank" rel="noopener" style="color:#ff727a">وب‌سایت رسمی Umami ↗</a></div></div></div></div></div>
 <script>
+(() => {
+  const WORKER_URL = "https://YOUR-WORKER.workers.dev";
+  const goldPrice = document.getElementById("z-gold-price");
+  const goldTime = document.getElementById("z-gold-time");
+  const goldRefresh = document.getElementById("z-gold-refresh");
+  const question = document.getElementById("z-ai-question");
+  const answer = document.getElementById("z-ai-answer");
+  const sendButton = document.getElementById("z-ai-send");
+  async function loadGold() {
+    goldPrice.textContent = "در حال دریافت...";
+    goldTime.textContent = "";
+    try {
+      const response = await fetch(WORKER_URL + "/gold");
+      const data = await response.json();
+      if (!response.ok || data.price == null) {
+        throw new Error(data.error || "دریافت قیمت ناموفق بود");
+      }
+      goldPrice.textContent =
+        Number(data.price).toLocaleString("fa-IR") + " تومان";
+      goldTime.textContent =
+        "آخرین بروزرسانی: " +
+        new Date(data.updated_at).toLocaleString("fa-IR");
+    } catch (error) {
+      goldPrice.textContent = "خطا در دریافت قیمت";
+      goldTime.textContent = error.message;
+    }
+  }
+  async function sendQuestion() {
+    const message = question.value.trim();
+    if (!message) {
+      answer.textContent = "لطفاً سؤال خود را بنویسید.";
+      return;
+    }
+    sendButton.disabled = true;
+    answer.textContent = "هوش مصنوعی در حال پاسخ دادن است...";
+    try {
+      const response = await fetch(WORKER_URL + "/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message })
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "خطا در ارتباط با هوش مصنوعی");
+      }
+      answer.textContent = data.answer || "پاسخی دریافت نشد.";
+    } catch (error) {
+      answer.textContent = "خطا: " + error.message;
+    } finally {
+      sendButton.disabled = false;
+    }
+  }
+  goldRefresh.addEventListener("click", loadGold);
+  sendButton.addEventListener("click", sendQuestion);
+  question.addEventListener("keydown", event => {
+    if (event.key === "Enter") sendQuestion();
+  });
+  loadGold();
+  setInterval(loadGold, 60000);
+})();
 (()=>{const $=id=>document.getElementById(id),layer=$('adminLayer');const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(x=>observer.observe(x));$('adminTrigger').addEventListener('click',()=>{layer.hidden=false;document.body.style.overflow='hidden';$('login').style.display='block';$('dashboard').style.display='none';$('user').focus()});function close(){layer.hidden=true;document.body.style.overflow=''}$('exitAdmin').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!layer.hidden)close()});function login(){if($('user').value.trim()==='admin12'&&$('pass').value==='12'){$('login').style.display='none';$('dashboard').style.display='block'}else $('loginError').textContent='نام کاربری یا رمز عبور اشتباه است.'}$('loginBtn').onclick=login;['user','pass'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')login()}));for(let i=0;i<12;i++){let p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(10+Math.random()*14)+'s';p.style.animationDelay=(-Math.random()*20)+'s';p.style.opacity=(.18+Math.random()*.35);document.body.appendChild(p)}})();
 </script></body></html>
