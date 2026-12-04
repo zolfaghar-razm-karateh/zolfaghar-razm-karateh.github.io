@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zolfaghar-razm-karateh.github.io/sitemap.xml
