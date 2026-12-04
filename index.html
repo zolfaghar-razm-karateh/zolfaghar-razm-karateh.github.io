@@ -127,7 +127,112 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#a89da0;display:fle
 <section id="location"><div class="wrap"><h2 class="section-title reveal">محل برگزاری کلاس‌ها</h2><div class="redline"></div><p class="section-sub reveal">شهریار، خیابان ولیعصر، داخل پارک کودک، سالن رضوی</p><div class="location"><div class="address reveal"><span class="eyebrow">نشانی سالن</span><h3> استان تهران </h3><p>شهریار، خیابان ولیعصر، داخل پارک کودک، سالن رضوی</p><p>شماره تماس: ۰۹۰۵۶۱۶۵۹۱۸</p><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D9%BE%D8%A7%D8%B1%DA%A9%20%DA%A9%D9%88%D8%AF%DA%A9%20%D8%B4%D9%87%D8%B1%DB%8C%D8%A7%D8%B1">مسیریابی در گوگل‌مپ</a></div><div class="map reveal"><iframe title="نقشه گوگل پارک کودک شهریار" loading="lazy" src="https://maps.google.com/maps?q=%D9%BE%D8%A7%D8%B1%DA%A9%20%DA%A9%D9%88%D8%AF%DA%A9%20%D8%B4%D9%87%D8%B1%DB%8C%D8%A7%D8%B1%20%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86%20%D9%88%D9%84%DB%8C%D8%B9%D8%B5%D8%B1&z=15&output=embed"></iframe></div></div></div></section>
 </main>
 <footer><div class="wrap footer-wrap"><span>KYOKUSHIN بانوان • سنسی زهرا بهادری . </span><span>قدرت • نظم • اعتمادبه‌نفس</span><button class="admin-trigger" id="adminTrigger" aria-label="ورود مدیر" title=""></button></div></footer>
-<div id="adminLayer" hidden><div class="adminbar"><b>پنل مدیریت <span style="color:#ff5962">• آمار بازدید</span></b><button id="exitAdmin">خروج ✕</button></div><div class="adminmain"><div class="adminbox"><div class="login" id="login"><h2>ورود مدیر</h2><p style="color:#b6aeb0">برای مشاهده آمار، وارد شوید.</p><input id="user" placeholder="نام کاربری"><input id="pass" type="password" placeholder="رمز عبور"><button class="btn" id="loginBtn">ورود</button><p id="loginError" style="color:#ff727a"></p></div><div class="dashboard" id="dashboard"><h2>آمار بازدیدکنندگان</h2><p style="color:#b6aeb0">نمای کلی آمار سایت</p><div class="metrics"><div class="metric"><small>بازدید کل</small><b id="total">—</b></div><div class="metric"><small>بازدید امروز</small><b id="today">—</b></div><div class="metric"><small>بازدید این ماه</small><b id="month">—</b></div><div class="metric"><small>بازدیدکنندگان یکتا</small><b id="unique">—</b></div></div><div class="notice">برای نمایش آمار واقعی و مشترک بین همه کاربران، باید سایت به حساب Umami متصل شود و شناسه سایت و مسیر امن API در تنظیمات میزبانی قرار بگیرد. تا قبل از اتصال، عدد واقعی نمایش داده نمی‌شود؛ آمار ساختگی نشان نمی‌دهیم.<br><a href="https://umami.is/" target="_blank" rel="noopener" style="color:#ff727a">وب‌سایت رسمی Umami ↗</a></div></div></div></div></div>
+<div id="adminLayer" hidden>
+
+  <div class="adminbar">
+    <b>پنل مدیریت <span style="color:#ff5962">• آمار بازدید</span></b>
+    <button id="exitAdmin">خروج ✕</button>
+  </div>
+
+  <div class="adminmain">
+    <div class="adminbox">
+
+      <div class="login" id="login">
+        <h2>ورود مدیر</h2>
+        <p style="color:#b6aeb0">برای مشاهده آمار، وارد شوید.</p>
+        <input id="user" placeholder="نام کاربری">
+        <input id="pass" type="password" placeholder="رمز عبور">
+        <button class="btn" id="loginBtn">ورود</button>
+        <p id="loginError" style="color:#ff727a"></p>
+      </div>
+
+      <div class="dashboard" id="dashboard">
+
+        <h2>آمار بازدیدکنندگان</h2>
+        <p style="color:#b6aeb0">نمای کلی آمار سایت</p>
+
+        <div class="metrics">
+          <div class="metric">
+            <small>بازدید کل</small>
+            <b id="total">—</b>
+          </div>
+          <div class="metric">
+            <small>بازدید امروز</small>
+            <b id="today">—</b>
+          </div>
+          <div class="metric">
+            <small>بازدید این ماه</small>
+            <b id="month">—</b>
+          </div>
+          <div class="metric">
+            <small>بازدیدکنندگان یکتا</small>
+            <b id="unique">—</b>
+          </div>
+        </div>
+
+        <div class="notice">
+          برای نمایش آمار واقعی و مشترک بین همه کاربران، باید سایت به حساب Umami متصل شود و شناسه سایت و مسیر امن API در تنظیمات میزبانی قرار بگیرد. تا قبل از اتصال، عدد واقعی نمایش داده نمی‌شود؛ آمار ساختگی نشان نمی‌دهیم.
+          <br>
+          <a href="https://umami.is/" target="_blank" rel="noopener" style="color:#ff727a">
+            وب‌سایت رسمی Umami ↗
+          </a>
+        </div>
+
+        <!-- قیمت طلا و هوش مصنوعی -->
+
+        <div id="zolfaghar-tools">
+
+          <section class="z-tool-card">
+            <h3>قیمت لحظه‌ای طلای ۱۸ عیار</h3>
+
+            <div class="z-muted">قیمت هر گرم به تومان</div>
+
+            <div id="z-gold-price" class="z-gold-price">
+              در حال دریافت قیمت...
+            </div>
+
+            <div id="z-gold-time" class="z-muted"></div>
+
+            <button id="z-gold-refresh">
+              بروزرسانی قیمت
+            </button>
+
+            <div class="z-muted">
+              منبع قیمت:
+              <a href="https://talasanj.info" target="_blank" rel="noopener">
+                طلاسنج
+              </a>
+            </div>
+          </section>
+
+          <section class="z-tool-card">
+            <h3>هوش مصنوعی ذوالفقار</h3>
+
+            <div class="z-muted">
+              سؤال خود را بنویسید.
+            </div>
+
+            <div class="z-chat-actions">
+              <input
+                id="z-ai-question"
+                type="text"
+                placeholder="سؤالت را بنویس..."
+              >
+              <button id="z-ai-send">ارسال سؤال</button>
+            </div>
+
+            <div id="z-ai-answer" class="z-chat-answer">
+              پاسخ هوش مصنوعی اینجا نمایش داده می‌شود.
+            </div>
+          </section>
+
+        </div>
+        <!-- پایان قیمت طلا و هوش مصنوعی -->
+
+      </div>
+    </div>
+  </div>
+</div>
 <script>
 (() => {
   const WORKER_URL = "https://https://zolfaghar-api.negahdari1387.workers.dev/";
